@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="StepSignal" Language="1033" Version="$(var.AppVersion)"
+           Manufacturer="Ajhon10" UpgradeCode="DF80F84C-B9CE-40DF-A6D7-E2AAA4191A33">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited"
+             Description="StepSignal stereo equalizer for Windows"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of StepSignal is already installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <Icon Id="StepSignal.ico" SourceFile="StepSignal.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="StepSignal.ico"/>
+    <!-- The registry key path belongs to the current user. Restore a custom
+         installation directory during maintenance, upgrades and removal. -->
+    <Property Id="INSTALLFOLDER" Secure="yes">
+      <RegistrySearch Id="InstalledLocation" Root="HKCU" Key="Software\StepSignal"
+                      Name="InstallLocation" Win64="yes" Type="raw"/>
+    </Property>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Ajhon10/StepSignal"/>
+    <Property Id="NETFRAMEWORK45">
+      <RegistrySearch Id="FrameworkRelease" Type="raw" Root="HKLM" Win64="yes"
+                      Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release"/>
+    </Property>
+    <Condition Message="StepSignal requires 64-bit Windows 10 or 11 with .NET Framework 4.7.1 or later.">
+      Installed OR (VersionNT64 AND NETFRAMEWORK45 &gt;= "#461308")
+    </Condition>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="StepSignal">
+          <Component Id="Program" Guid="C862FBD1-1795-479E-8254-B6624BCC4A23" Win64="yes">
+            <File Id="AppExe" Source="bin\Release\StepSignal.exe" Checksum="yes"/>
+            <Shortcut Id="LaunchStepSignal" Directory="ProgramMenuFolder" Name="StepSignal" Target="[#AppExe]"
+                      WorkingDirectory="INSTALLFOLDER" Description="Tune your headphone mix" Icon="StepSignal.ico"/>
+            <RegistryValue Root="HKCU" Key="Software\StepSignal" Name="InstallLocation" Type="string"
+                           Value="[INSTALLFOLDER]" KeyPath="yes"/>
+            <RemoveFolder Id="RemoveEmptyAppDirectory" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="Complete" Title="StepSignal" Level="1">
+      <ComponentRef Id="Program"/>
+    </Feature>
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER"/>
+    <UI>
+      <UIRef Id="WixUI_InstallDir"/>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="3">NOT Installed</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="3">1</Publish>
+    </UI>
+    <WixVariable Id="WixUIBannerBmp" Value="obj\installer\banner.bmp"/>
+    <WixVariable Id="WixUIDialogBmp" Value="obj\installer\dialog.bmp"/>
+  </Product>
+</Wix>

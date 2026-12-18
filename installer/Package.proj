@@ -1,0 +1,24 @@
+<Project DefaultTargets="Package" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Root>$(MSBuildThisFileDirectory)..\</Root>
+    <WixBin Condition="'$(WixBin)' == ''">$(Root)obj\wix-tools\bin</WixBin>
+    <Release>$(Root)bin\Release</Release>
+  </PropertyGroup>
+  <Target Name="Package">
+    <Error Condition="!Exists('$(WixBin)\candle.exe') Or !Exists('$(WixBin)\light.exe')" Text="Set WixBin to the WiX 3.14.1 binary directory."/>
+    <MSBuild Projects="$(Root)tests\Checks.csproj" Properties="Configuration=Release"/>
+    <Exec WorkingDirectory="$(Root)" Command="tests\bin\Checks.exe --offline"/>
+    <MakeDir Directories="$(Root)obj\installer"/>
+    <Exec WorkingDirectory="$(Root)" Command="&quot;$(MSBuildBinPath)\Roslyn\csc.exe&quot; /nologo /out:obj\installer\Artwork.exe installer\Artwork.cs"/>
+    <Exec WorkingDirectory="$(Root)" Command="obj\installer\Artwork.exe"/>
+    <GetAssemblyIdentity AssemblyFiles="$(Release)\StepSignal.exe">
+      <Output TaskParameter="Assemblies" ItemName="App"/>
+    </GetAssemblyIdentity>
+    <Exec WorkingDirectory="$(Root)" Command="&quot;$(WixBin)\candle.exe&quot; -nologo -arch x64 -dAppVersion=%(App.Version) -out obj\installer\StepSignal.wixobj installer\StepSignal.wxs"/>
+    <Exec WorkingDirectory="$(Root)" Command="&quot;$(WixBin)\light.exe&quot; -nologo -ext WixUIExtension -out bin\Release\StepSignal-Setup-x64.msi -pdbout obj\installer\StepSignal.wixpdb obj\installer\StepSignal.wixobj"/>
+    <GetFileHash Files="$(Release)\StepSignal.exe;$(Release)\StepSignal-Setup-x64.msi" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="Artifact"/>
+    </GetFileHash>
+    <WriteLinesToFile File="$(Release)\SHA256SUMS.txt" Lines="@(Artifact->'%(FileHash)  %(Filename)%(Extension)')" Overwrite="true"/>
+  </Target>
+</Project>

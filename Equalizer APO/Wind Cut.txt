@@ -1,0 +1,8 @@
+# StepSignal | Wind Cut | Stereo headphone EQ
+# Use one profile at a time. No dynamic processing in the static version.
+Preamp: -6 dB
+Filter 1: ON LS Fc 155 Hz Gain -14.56 dB
+Filter 2: ON PK Fc 340 Hz Gain -3.64 dB Q 0.85
+Filter 3: ON PK Fc 810 Hz Gain 2.47 dB Q 1.25
+Filter 4: ON PK Fc 2350 Hz Gain 4.42 dB Q 1.05
+Filter 5: ON PK Fc 7900 Hz Gain -2.91 dB Q 0.70

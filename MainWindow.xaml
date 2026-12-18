@@ -1,0 +1,218 @@
+<Window x:Class="StepSignal.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:StepSignal"
+ xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+ Title="StepSignal • PUBG PC audio" Icon="/StepSignal;component/StepSignal.ico"
+ WindowStartupLocation="CenterScreen" WindowStyle="None"
+ Width="1010" Height="708" MinWidth="805" MinHeight="460"
+ Background="#101315" Foreground="#F1F2F0" FontFamily="Segoe UI" FontSize="14"
+ TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" PreviewKeyDown="WindowKey">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="58" GlassFrameThickness="0" ResizeBorderThickness="6" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </shell:WindowChrome.WindowChrome>
+  <Window.Resources>
+    <ResourceDictionary Source="/StepSignal;component/Theme.xaml"/>
+  </Window.Resources>
+  <Grid x:Name="Root" Background="{StaticResource Deep}" SizeChanged="FitWindow">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="64"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <Border Background="#171B1D" BorderBrush="#343A3D" BorderThickness="0,0,0,1" Padding="24,0,10,0">
+      <DockPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Viewbox Width="34" Height="34">
+            <Canvas Width="60" Height="60">
+              <Path Fill="{StaticResource Gold}" Data="M10,0 H60 V50 L50,60 H0 V10 Z"/>
+              <Path Fill="#111415" Data="M9,23 h6 v14 h-6 Z M18,15 h6 v30 h-6 Z M27,8 h6 v44 h-6 Z M36,18 h6 v24 h-6 Z M45,24 h6 v12 h-6 Z"/>
+            </Canvas>
+          </Viewbox>
+          <TextBlock Margin="10,1,0,0" VerticalAlignment="Center" FontFamily="Impact" FontSize="26">STEP<Run Foreground="{StaticResource Gold}">SIGNAL</Run></TextBlock>
+          <Border Width="1" Height="23" Background="#444A4E" Margin="17,0"/>
+          <TextBlock Style="{StaticResource Caption}" Text="PUBG PC   /   AUDIO ENHANCER"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <Button x:Name="GuideButton" Click="ShowGuide" Style="{StaticResource Quiet}" Foreground="{StaticResource Text}" Margin="0,0,15,0" AutomationProperties.Name="Setup guide">
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Icon}" Data="M 10,1 A9,9 0 1 1 9.99,1 M7,8 C7,4 13,4 13,8 C13,10 10,10 10,12 M10,15 L10,15.1"/>
+              <TextBlock Text="Setup guide"/>
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Quiet}" Width="40" Height="34" Click="Minimize" AutomationProperties.Name="Minimize">
+            <Path Data="M0,5 L12,5" Stroke="#C2C9CC" StrokeThickness="1.3"/>
+          </Button>
+          <Button Style="{StaticResource Quiet}" Width="40" Height="34" Click="Maximize" AutomationProperties.Name="Maximize or restore">
+            <Path Data="M0,0 H11 V11 H0 Z" Stroke="#C2C9CC" StrokeThickness="1.3"/>
+          </Button>
+          <Button Style="{StaticResource Quiet}" Width="40" Height="34" Click="ExitApp" AutomationProperties.Name="Close">
+            <Path Data="M0,0 L11,11 M11,0 L0,11" Stroke="#C2C9CC" StrokeThickness="1.4"/>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <ScrollViewer x:Name="Body" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <Grid x:Name="ConsolePanel" Margin="22,20,22,16" MaxWidth="1310">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.64*"/>
+          <ColumnDefinition Width="16"/>
+          <ColumnDefinition Width="*" MinWidth="302"/>
+        </Grid.ColumnDefinitions>
+        <Border x:Name="ProfilePanel" Style="{StaticResource Panel}">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition x:Name="PlotRow" Height="*" MinHeight="135"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+              <Grid>
+                <TextBlock Text="SOUND PROFILE" Style="{StaticResource Heading}"/>
+                <Button x:Name="ResetButton" Click="Reset" HorizontalAlignment="Right" Style="{StaticResource Quiet}" Content="Reset mix" ToolTip="Restore the Footsteps profile and 65% output"/>
+              </Grid>
+              <UniformGrid Rows="1" Margin="0,13,0,0">
+                <RadioButton x:Name="Balanced" Tag="0" Click="PickProfile" Margin="0,0,5,0" AutomationProperties.Name="Balanced">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource Icon}" Data="M3,0 V6 M3,11 V20 M10,0 V12 M10,17 V20 M17,0 V3 M17,8 V20 M0,6 H6 V11 H0 Z M7,12 H13 V17 H7 Z M14,3 H20 V8 H14 Z"/>
+                    <TextBlock Text="Balanced"/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="Footsteps" Tag="1" Click="PickProfile" Margin="3,0" AutomationProperties.Name="Footsteps">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource Icon}" Data="M2,13 C0,10 -1,4 2,3 C7,1 8,9 7,12 Z M2,16 L7,15 L7,18 Q5,21 3,19 Z M12,9 C11,6 12,-2 17,0 C20,1 19,7 17,10 Z M12,12 L17,13 L16,16 Q14,18 12,15 Z"/>
+                    <TextBlock Text="Footsteps"/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="WindCut" Tag="2" Click="PickProfile" Margin="5,0,0,0" AutomationProperties.Name="Wind cut">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource Icon}" Data="M1,6 H10 C15,6 13,-1 9,1 M0,10 H18 C24,10 22,2 18,5 M3,14 H13 C18,14 16,21 12,19"/>
+                    <TextBlock Text="Wind cut"/>
+                  </StackPanel>
+                </RadioButton>
+              </UniformGrid>
+            </StackPanel>
+            <Border x:Name="PlotPanel" Grid.Row="1" Margin="0,17,0,16" Background="#111517" CornerRadius="3" BorderBrush="#303639" BorderThickness="1" Padding="13,10,13,9">
+              <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
+                  <TextBlock Style="{StaticResource Caption}" Text="EQ RESPONSE   /   Hz"/>
+                  <TextBlock x:Name="PlotLabel" Style="{StaticResource Caption}" Foreground="{StaticResource Gold}" HorizontalAlignment="Right"/>
+                </Grid>
+                <local:ResponsePlot x:Name="Plot" AutomationProperties.Name="Frequency response in decibels"/>
+              </DockPanel>
+            </Border>
+            <StackPanel Grid.Row="2">
+              <Grid>
+                <TextBlock Style="{StaticResource Heading}" Text="FINE TUNING"/>
+                <ToggleButton x:Name="Bypass" Style="{StaticResource Action}" HorizontalAlignment="Right"
+                    Click="ChangeBypass" Padding="10,5" FontSize="13" ToolTip="Compare original and enhanced audio at the same volume"/>
+              </Grid>
+              <Grid Margin="0,12,0,2">
+                <TextBlock Text="Footstep detail" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Value}" Text="{Binding Value, ElementName=Steps, StringFormat={}{0:0}%}"/>
+              </Grid>
+              <Slider x:Name="Steps" ValueChanged="ChangeMix" AutomationProperties.Name="Footstep detail" ToolTip="Bring out midrange and contact sounds"/>
+              <Grid Margin="0,10,0,2">
+                <TextBlock Text="Wind reduction" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Value}" Text="{Binding Value, ElementName=Wind, StringFormat={}{0:0}%}"/>
+              </Grid>
+              <Slider x:Name="Wind" ValueChanged="ChangeMix" AutomationProperties.Name="Wind reduction" ToolTip="Reduce low rumble, muddy mids and high hiss"/>
+              <Grid Margin="0,10,0,2">
+                <TextBlock Text="Loud sound control" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Value}" Text="{Binding Value, ElementName=Peaks, StringFormat={}{0:0}%}"/>
+              </Grid>
+              <Slider x:Name="Peaks" ValueChanged="ChangeMix" AutomationProperties.Name="Loud sound control" ToolTip="Tame loud peaks from shots, vehicles and explosions"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border x:Name="RoutePanel" Grid.Column="2" Style="{StaticResource Panel}">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*" MinHeight="16"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+              <Grid>
+                <TextBlock Text="AUDIO ROUTING" Style="{StaticResource Heading}"/>
+                <Button Style="{StaticResource Quiet}" x:Name="RefreshButton" Click="RefreshDevices" HorizontalAlignment="Right" AutomationProperties.Name="Refresh devices" ToolTip="Refresh playback devices">
+                  <Path Style="{StaticResource Icon}" Margin="0" Data="M19,7 A9,9 0 1 0 19,14 M19,1 V7 H13"/>
+                </Button>
+              </Grid>
+              <TextBlock x:Name="SourceTitle" Style="{StaticResource Caption}" Margin="0,15,0,7" Text="PUBG OUTPUT"/>
+              <ComboBox x:Name="SourceBox" Tag="Choose game device" SelectionChanged="RoutingChanged" AutomationProperties.Name="PUBG playback device"/>
+              <TextBlock x:Name="OutputTitle" Style="{StaticResource Caption}" Margin="0,15,0,7" Text="LISTEN ON"/>
+              <ComboBox x:Name="OutputBox" Tag="Choose headphones" SelectionChanged="RoutingChanged" AutomationProperties.Name="Headphones"/>
+              <Button Click="OpenMixer" Style="{StaticResource Quiet}" HorizontalAlignment="Left" Foreground="{StaticResource Gold}" Padding="0,6" Margin="0,4,0,0" AutomationProperties.Name="Open Windows volume mixer">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Open volume mixer"/>
+                  <Path Style="{StaticResource Icon}" Height="12" Width="12" Margin="7,1,0,0" Data="M2,10 L10,2 M2,2 H10 V10"/>
+                </StackPanel>
+              </Button>
+              <TextBlock x:Name="RouteHint" Style="{StaticResource Detail}" Margin="0,5,0,0" MinHeight="40"/>
+            </StackPanel>
+            <StackPanel Grid.Row="2">
+              <Border x:Name="LevelDivider" Height="1" Background="{StaticResource Stroke}" Margin="0,0,0,16"/>
+              <Grid>
+                <TextBlock Text="HEADPHONE LEVEL" Style="{StaticResource Caption}" Foreground="{StaticResource Text}"/>
+                <TextBlock Style="{StaticResource Value}" Text="{Binding Value, ElementName=Volume, StringFormat={}{0:0}%}"/>
+              </Grid>
+              <Slider x:Name="Volume" ValueChanged="ChangeMix" Margin="0,4,0,10" AutomationProperties.Name="App headphone level" ToolTip="Controls only StepSignal's output"/>
+              <local:LevelMeter x:Name="Meter" Height="40" AutomationProperties.Name="Left and right output peak levels"/>
+              <Button Height="41" Margin="0,20,0,10" x:Name="TestButton" Click="TestClick" ToolTip="Listen to eight seconds of simulated footsteps in wind"
+                      AutomationProperties.Name="{Binding Text, ElementName=TestLabel}">
+                <StackPanel Orientation="Horizontal">
+                  <Path x:Name="TestIcon" Fill="{StaticResource Text}" Data="M0,0 L10,6 L0,12 Z" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                  <TextBlock x:Name="TestLabel" Text="Test audio"/>
+                </StackPanel>
+              </Button>
+              <Button Height="49" Style="{StaticResource Primary}" x:Name="StartButton" Click="StartClick"
+                      AutomationProperties.Name="{Binding Text, ElementName=StartLabel}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Style="{StaticResource Icon}" Stroke="#191608" StrokeThickness="2" Data="M10,0 V10 M5,3 A9,9 0 1 0 15,3"/>
+                  <TextBlock x:Name="StartLabel" VerticalAlignment="Center" Text="START LIVE AUDIO"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="#161A1C" BorderThickness="0,1,0,0" BorderBrush="#303639" Padding="24,11">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+          <Ellipse Width="8" Height="8" x:Name="Indicator" Fill="{StaticResource Muted}" Margin="0,0,8,0"/>
+          <TextBlock x:Name="StateText" Text="STANDBY" Style="{StaticResource Caption}" Foreground="{StaticResource Text}"/>
+          <Border Width="1" Background="#43494C" Margin="13,0" Height="14"/>
+        </StackPanel>
+        <TextBlock x:Name="RateText" DockPanel.Dock="Right" Style="{StaticResource Caption}" Margin="10,0,0,0"/>
+        <TextBlock x:Name="Status" Style="{StaticResource Detail}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+      </DockPanel>
+    </Border>
+    <Border x:Name="Guide" Grid.RowSpan="3" Background="#CC090B0C" Visibility="Collapsed"
+            shell:WindowChrome.IsHitTestVisibleInChrome="True" KeyboardNavigation.TabNavigation="Cycle">
+      <Border Style="{StaticResource Panel}" BorderBrush="#4A5054" Width="572" VerticalAlignment="Center" Margin="22">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+          <StackPanel Margin="5">
+            <TextBlock Style="{StaticResource Heading}" Text="CONNECT PUBG AUDIO" Foreground="{StaticResource Gold}" FontSize="25"/>
+            <TextBlock Style="{StaticResource Detail}" Margin="0,10,0,2" Text="Test audio works with headphones alone. For live play, Windows needs a separate playback device to carry the game sound."/>
+            <TextBlock Margin="0,15,0,5" FontWeight="Bold" Text="1   Choose a silent game device"/>
+            <TextBlock Style="{StaticResource Detail}" Text="Use CABLE Input from VB-CABLE, or a spare stereo output with its physical speakers switched off. A normal speaker can play the original sound too. Muting it in Windows may silence the feed."/>
+            <TextBlock Margin="0,15,0,5" FontWeight="Bold" Text="2   Route only PUBG to that device"/>
+            <TextBlock Style="{StaticResource Detail}" Text="Keep headphones as the Windows default. With PUBG playing, open Volume mixer, expand PUBG or TslGame and set its output to the game device. Other apps on that device will also be heard."/>
+            <TextBlock Margin="0,15,0,5" FontWeight="Bold" Text="3   Start at low volume"/>
+            <TextBlock Style="{StaticResource Detail}" Text="Refresh devices here. Match PUBG output to the game device and choose headphones under Listen on. Start live audio. Try Bypass to compare. Keep StepSignal running during play."/>
+            <TextBlock Style="{StaticResource Detail}" Margin="0,14,0,0" Text="To undo routing, set PUBG output back to Default in Volume mixer. Stopping StepSignal alone leaves the Windows route in place."/>
+            <Grid Margin="0,20,0,0">
+              <StackPanel Orientation="Horizontal">
+                <Button Click="OpenMixer" Content="Volume mixer" Margin="0,0,8,0"/>
+                <Button Click="CableInfo" Content="VB-CABLE website" ToolTip="Open the official VB-Audio page in your browser"/>
+              </StackPanel>
+              <Button x:Name="DoneButton" Style="{StaticResource Primary}" HorizontalAlignment="Right" Width="100" Click="HideGuide" Content="GOT IT"/>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Border>
+  </Grid>
+</Window>

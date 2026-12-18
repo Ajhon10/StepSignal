@@ -1,0 +1,13 @@
+/bin/
+/obj/
+/tests/bin/
+/tests/obj/
+/.vs/
+*.user
+/AGENTS.md
+*.suo
+*.log
+.env
+*.pfx
+*.p12
+*.key
